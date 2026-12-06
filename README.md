@@ -1,130 +1,62 @@
-# 🎥 AI YouTube Video Analyzer
+# AI YouTube Video Analyzer
 
-An AI-powered web app that analyzes any YouTube video and generates a structured report — including timestamps, topic breakdowns, and key learning points — using an intelligent agent built on OpenAI and the agno framework.
-
----
-
-## 🚀 What It Does
-
-Paste any YouTube video URL and the app will:
-
-- Generate a **full video overview** (length, type, structure)
-- Create **precise timestamps** with detailed segment summaries
-- **Organize content** by themes and topic progression
-- Highlight **key learning points** and practical demonstrations
+Streamlit web application and Agno AI agent that extracts YouTube transcripts and generates structured video overviews, timestamped segment breakdowns, and key learning takeaways using OpenAI.
 
 ---
 
-## 🛠️ Tech Stack
+## Architecture
 
-| Layer | Technology |
-|-------|-----------|
-| Frontend | Streamlit |
-| AI Agent | agno framework |
-| Language Model | OpenAI GPT |
-| Transcript Extraction | youtube-transcript-api |
-| Config | python-dotenv |
-
----
-
-## 📁 Project Structure
-
-```
-TEXT-SUMMARISERS-main/
-├── app.py                 # Streamlit frontend
-├── youtube_analyzer.py    # AI agent logic
-└── requirements.txt       # Dependencies
+```mermaid
+flowchart LR
+  A["YouTube Video URL (Streamlit UI app.py)"] --> B["Agno Agent (youtube_analyzer.py)"]
+  B --> C["YouTubeTools (youtube-transcript-api & pytube)"]
+  C --> D["OpenAI LLM (OpenAIResponses gpt-5.2)"]
+  D --> E["Structured Analysis Report (Overview, Timestamps & Key Takeaways)"]
 ```
 
 ---
 
-## ⚙️ Setup & Installation
+## Tech Stack
 
-### 1. Clone the repository
+- **Frontend UI:** Streamlit (`streamlit`)
+- **Agent Framework:** Agno (`agno`, `agno.tools.youtube.YouTubeTools`)
+- **Language Model:** OpenAI (`openai>=1.0.0`, `OpenAIResponses`)
+- **Video & Transcript Extraction:** `youtube-transcript-api`, `pytube`
+- **Configuration:** `python-dotenv`
+
+---
+
+## Quickstart
+
+### 1. Clone & Install
+
 ```bash
-git clone https://github.com/your-username/youtube-video-analyzer.git
-cd youtube-video-analyzer
-```
-
-### 2. Install dependencies
-```bash
+git clone https://github.com/AdarshVerma21/AI-YouTube-Video-Analyzer.git
+cd AI-YouTube-Video-Analyzer
 pip install -r requirements.txt
 ```
 
-### 3. Set up environment variables
-Create a `.env` file in the root directory:
-```
-OPENAI_API_KEY=your_openai_api_key_here
+### 2. Configure Environment Variables
+
+Create a `.env` file in the project root:
+
+```env
+OPENAI_API_KEY=your_openai_api_key
 ```
 
-### 4. Run the app
+### 3. Run the App
+
 ```bash
 streamlit run app.py
 ```
 
----
+Open `http://localhost:8501`, paste a YouTube video URL, and click **Analyze Video**.
 
-## 🖥️ How to Use
+### Repository Structure
 
-1. Open the app in your browser (default: `http://localhost:8501`)
-2. Paste a YouTube video URL into the input field
-3. Click **Analyze Video**
-4. Get a full structured analysis report instantly
-
----
-
-## 📊 Sample Output
-
-The analyzer generates reports like:
-
+```text
+AI-YouTube-Video-Analyzer/
+├── app.py                 # Streamlit web application
+├── youtube_analyzer.py    # Agno YouTube agent & prompt instructions
+└── requirements.txt       # Python dependencies
 ```
-📌 Video Overview
-- Type: Technical Tutorial
-- Length: 45 minutes
-- Structure: Introduction → Core Concepts → Demo → Summary
-
-⏱️ Timestamps
-[00:00 - 02:30] Introduction and setup
-[02:30 - 15:00] Core concept explanation
-[15:00 - 35:00] Live demonstration
-[35:00 - 45:00] Summary and next steps
-
-🔑 Key Learning Points
-- Point 1
-- Point 2
-- Point 3
-```
-
----
-
-## 📦 Requirements
-
-```
-streamlit
-python-dotenv
-agno
-openai>=1.0.0
-youtube-transcript-api
-pytube
-```
-
----
-
-## 🔮 Future Improvements
-
-- [ ] Support for multiple videos at once
-- [ ] Export analysis as PDF
-- [ ] Add multilingual transcript support
-- [ ] Compare two videos side by side
-
----
-
-## 👤 Author
-
-**Adarsh Verma**
-- LinkedIn: [linkedin.com/in/adarshverma-84499b394](https://www.linkedin.com/in/adarsh-verma-84499b394/)
-- GitHub: [github.com/your-username](https://github.com/adarsh-verma-ai)
-
----
-
-
